@@ -2739,6 +2739,10 @@ test.describe("program tiles", () => {
   });
 
   test("a drag either way never reaches an end, and the four stay in order", async ({ page }) => {
+    // Three long throws are some 480 small pointer moves; WebKit takes over
+    // 30 seconds to deliver them since Playwright 1.65, though the ring
+    // settles every time. The test gets the time, not fewer moves.
+    test.slow();
     await phone(page, "reduce");
     const edge = (await page.locator("#programs-title").boundingBox())!.x;
     for (const by of [-2600, 5200, -1300]) {
